@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chá de casa nova da Isabelle e da Regina</title>
+<meta name="claude:search" content="Site de chá de casa nova de um casal que está de mudança para São Paulo. A pessoa filtra a lista de presentes por cômodo, reserva um presente com o próprio nome ou contribui com um Pix. Visual caloroso em rosa e vinho, com letras escritas à mão e fotos coladas com fita.">
+<meta name="description" content="Lista de presentes do chá de casa nova de Isabelle e Regina. Escolha um presente ou contribua com um Pix.">
+<meta name="theme-color" content="#B23A60">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chá de casa nova da Isabelle e da Regina">
+<meta property="og:description" content="Estamos de mudança para São Paulo. Veja a lista de presentes e faça parte do começo da nossa casa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B23A60'/%3E%3Cpath d='M12 32 32 14l20 18v18H38V38H26v12H12z' fill='%23F2B33D'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#presentes">Ir para a lista de presentes</a>
+<div id="rascunho" class="rascunho" role="status" hidden></div>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="marca" href="#inicio" aria-label="Início"><span id="monograma">B &amp; R</span></a>
+    <nav aria-label="Seções">
+      <a href="#presentes">Presentes</a>
+      <a href="#pix">Pix</a>
+      <a href="#historia">Nossa história</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero-faixa" aria-labelledby="titulo">
+    <div class="wrap hero">
+      <div class="hero-texto">
+        <p class="etiqueta-marca">chá de casa nova</p>
+        <h1 id="titulo">Nossa <em>casa nova</em> começa aqui.</h1>
+      </div>
+      <div class="hero-foto" id="slot-capa"></div>
+      <div class="hero-resto">
+        <p class="lead"><span id="nomes">Isabelle e Regina</span> estão de mudança para São Paulo e vão montar o novo apartamento juntas. Se você quiser fazer parte desse começo, escolha um presente da lista ou contribua com um Pix.</p>
+        <p class="quando" id="quando"></p>
+        <div class="acoes">
+          <a class="btn" href="#presentes">Escolher um presente</a>
+          <a class="btn btn-sec" href="#pix">Contribuir com Pix</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia" class="secao" aria-labelledby="t-historia">
+    <div class="wrap historia">
+      <div class="historia-texto">
+        <h2 id="t-historia">Nossa história, e o porquê da mudança</h2>
+        <p class="destaque">Somos a Isabelle e a Regina, e estamos noivas.</p>
+        <p>Agora começa um capítulo novo: vamos morar juntas em São Paulo, na Barra Funda. A mudança tem três motivos:</p>
+        <ul class="lista-motivos">
+          <li><strong>Regina</strong><span>a faculdade e um estágio, que nos levam para São Paulo.</span></li>
+          <li><strong>Isabelle</strong><span>o trabalho, que também fica por lá.</span></li>
+          <li><strong>Juntas</strong><span>um apartamento para chamar de nosso, montado do zero.</span></li>
+        </ul>
+        <blockquote class="frase-nos" id="sobre-nos" hidden></blockquote>
+        <p>O apartamento vai ser montado aos poucos, e é por isso que este chá existe: a gente quer começar essa fase com as pessoas de quem gosta por perto.</p>
+      </div>
+      <div class="fotos-historia" id="slots-historia"></div>
+    </div>
+  </section>
+
+
+  <section class="secao como" aria-labelledby="t-como">
+    <div class="wrap">
+      <h2 id="t-como">Como funciona</h2>
+      <div class="passos">
+        <div class="passo"><span class="n">1</span><h3>Escolha</h3><p>Filtre por cômodo e veja o que combina com você.</p></div>
+        <div class="passo"><span class="n">2</span><h3>Reserve</h3><p>Toque em “Vou dar este” e coloque seu nome. O presente fica marcado e ninguém repete.</p></div>
+        <div class="passo"><span class="n">3</span><h3>Combine</h3><p>Depois de reservar, é só chamar a gente no WhatsApp. A gente combina a entrega do presente ou passa a chave Pix, como for mais fácil para você.</p>
+          <p class="contatos" id="contatos-passo"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="presentes" class="secao" aria-labelledby="t-presentes">
+    <div class="wrap">
+      <h2 id="t-presentes">Lista de presentes</h2>
+      <p class="intro">Escolha o que quiser. A marca e o modelo ficam por sua conta.</p>
+
+      <p class="nota">As fotos são só ilustrativas.</p>
+
+      <div class="progresso" id="progresso" hidden>
+        <p id="progresso-texto"></p>
+        <div class="barra" id="progresso-barra" role="progressbar" aria-label="Presentes reservados" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+      <div class="aviso" id="aviso-reservas" role="status" hidden></div>
+
+      <div class="filtros">
+        <div class="busca">
+          <label class="sr" for="f-busca">Buscar presente pelo nome</label>
+          <input id="f-busca" class="campo" type="search" placeholder="Buscar pelo nome, por exemplo: filtro" autocomplete="off">
+        </div>
+        <div class="grupo" id="f-comodo" role="group" aria-label="Filtrar por cômodo"></div>
+        <div class="extras">
+          <label class="chk"><input type="checkbox" id="f-livres"> Esconder os já reservados</label>
+        </div>
+      </div>
+
+      <div id="lista"></div>
+      <p id="vazio" class="vazio" hidden>Nenhum presente com essa busca. Tente outro nome ou outro cômodo.</p>
+    </div>
+  </section>
+
+  <section id="pix" class="secao pix" aria-labelledby="t-pix">
+    <div class="wrap">
+      <h2 id="t-pix">Prefere contribuir com um valor?</h2>
+      <p class="intro">Tudo bem também. Qualquer valor ajuda a gente a completar o que ainda falta na casa.</p>
+      <div class="pix-grade">
+        <div>
+          <p class="rotulo">1. Digite o valor, se quiser</p>
+          <div class="valores" id="pix-valores" role="group" aria-label="Valor da contribuição"></div>
+          <label class="sr" for="pix-outro">Valor em reais (opcional)</label>
+          <input id="pix-outro" class="campo" type="text" inputmode="decimal" autocomplete="off" placeholder="Digite o valor, por exemplo 75">
+
+          <p class="rotulo">2. Pague pelo app do seu banco</p>
+          <p>Leia o QR code ou use o Pix copia e cola. Antes de confirmar, o app mostra o nome de quem recebe: <strong id="pix-recebedor"></strong>. Se o nome for outro, não pague.</p>
+          <div class="pix-acoes">
+            <button type="button" class="btn btn-ouro" id="pix-copiar">Copiar código Pix</button>
+            <button type="button" class="btn btn-sec" id="pix-copiar-chave">Copiar chave Pix</button>
+          </div>
+          <details id="pix-detalhes">
+            <summary>Ver o código e a chave</summary>
+            <label class="sr" for="pix-codigo">Código Pix copia e cola</label>
+            <textarea id="pix-codigo" class="codigo" readonly rows="4"></textarea>
+            <p>Chave Pix: <span id="pix-chave" class="chave"></span></p>
+          </details>
+          <p id="pix-avisar" class="avisar"></p>
+        </div>
+        <div>
+          <div id="pix-qr" class="qr vazio">O QR code do Pix aparece aqui</div>
+          <p class="legenda-qr" id="pix-valor-txt"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao faq" aria-labelledby="t-faq">
+    <div class="wrap">
+      <h2 id="t-faq">Perguntas rápidas</h2>
+      <details>
+        <summary>Posso dar um presente que não está na lista?</summary>
+        <p>Pode, claro. Só avise a gente para não repetir.</p>
+      </details>
+      <details>
+        <summary>Quem vê o meu nome?</summary>
+        <p>Só quem organiza o chá. As outras pessoas veem apenas que o presente já foi reservado.</p>
+      </details>
+      <details>
+        <summary>Reservei sem querer. E agora?</summary>
+        <p>Toque em “Meus presentes”, no canto da tela, e cancele a reserva. Isso funciona no mesmo aparelho em que você reservou. Em outro aparelho, chame a gente.</p>
+      </details>
+      <details>
+        <summary>O Pix é seguro?</summary>
+        <p>O dinheiro cai na conta de quem está no nome indicado, e o app do seu banco mostra esse nome antes de você confirmar. Se o nome for diferente, não pague.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="marca-r" id="nomes-rodape"></p>
+  <p class="contatos" id="contatos-rodape"></p>
+  <p>Chá de casa nova. Feito com carinho.</p>
+</footer>
+
+<button id="btn-meus" class="btn btn-ouro flutuante" type="button" hidden>Meus presentes</button>
+<dialog id="dlg" aria-label="Reserva de presente"></dialog>
+
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/presentes.js"></script>
+<script src="js/pix.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

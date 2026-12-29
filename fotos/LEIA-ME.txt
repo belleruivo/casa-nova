@@ -1,0 +1,10 @@
+Fotos de vocês, já recortadas no formato do site (vertical, 4 por 5):
+
+  capa.jpg         foto principal, no começo do site
+  historia-1.jpg   noivado (alianças)
+  historia-2.jpg   igreja
+  historia-3.jpg   espelho
+
+Para trocar uma foto, substitua o arquivo mantendo o mesmo nome. Use imagens verticais (4 por 5),
+de uns 900 pixels de largura e até uns 300 KB. Para mudar a descrição da foto (alt) ou
+colocar legenda, edite a parte "fotos" do arquivo js/config.js.

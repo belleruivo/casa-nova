@@ -1,0 +1,11 @@
+{
+  "name": "cha-de-casa-nova",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site estático do chá de casa nova. Sem dependências e sem build.",
+  "scripts": {
+    "seed": "node scripts/gerar-seed.mjs",
+    "test": "node tests/pix.test.js && node tests/presentes.test.js",
+    "start": "npx --yes serve . -l 3000"
+  }
+}
