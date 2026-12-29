@@ -9,8 +9,7 @@
 
   const K_MEUS = 'casa-nova:meus';
   const K_NOME = 'casa-nova:nome';
-  const RANK = { alta: 0, media: 1 };
-  const ORDEM = {};
+    const ORDEM = {};
   PRESENTES.forEach((p, i) => { ORDEM[p.id] = i; });
 
   const $ = (sel, raiz) => (raiz || document).querySelector(sel);
@@ -173,28 +172,22 @@
   const normalizar = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
   // ---------- Lista ----------
-  const ICONES = {
-    cozinha: ['M10 22h28v12a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z', 'M6 27h4M38 27h4', 'M14 22v-3h20v3', 'M24 19v-4'],
-    limpeza: ['M12 17h24l-3 23H15z', 'M14 17c0-9 20-9 20 0'],
-    sala: ['M6 26a4 4 0 0 1 8 0v4h20v-4a4 4 0 0 1 8 0v10H6z', 'M14 26v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8', 'M10 36v3M38 36v3'],
-    quarto: ['M6 38V12', 'M6 28h36v10', 'M42 28v-5a5 5 0 0 0-5-5H20v10'],
-    banheiro: ['M24 8c8 10 12 16 12 22a12 12 0 0 1-24 0c0-6 4-12 12-22z']
-  };
-  function icone(comodo) {
+  function icone(chave) {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 48 48');
     svg.setAttribute('aria-hidden', 'true');
-    (ICONES[comodo] || ICONES.cozinha).forEach((d) => {
+    (window.ICONES[chave] || window.ICONES.pote).forEach((d) => {
       const p = document.createElementNS(ns, 'path');
       p.setAttribute('d', d);
+      p.setAttribute('pathLength', '1');
       svg.appendChild(p);
     });
     return svg;
   }
   // Foto opcional em fotos/itens/<id>.jpg. Sem foto, fica o desenho do cômodo.
   function miniatura(p) {
-    const caixa = h('div', { class: 'thumb' }, icone(p.comodo));
+    const caixa = h('div', { class: 'thumb' }, icone(p.icone));
     const img = h('img', { src: 'fotos/itens/' + p.id + '.jpg', alt: '', loading: 'lazy', decoding: 'async' });
     img.addEventListener('error', () => img.remove());
     caixa.appendChild(img);
@@ -231,7 +224,7 @@
         .filter((p) => p.comodo === c.id)
         .filter((p) => !estado.livres || restantes(p) > 0)
         .filter((p) => !estado.busca || normalizar(p.nome + ' ' + p.inclui).includes(estado.busca))
-        .sort((a, b) => (restantes(a) === 0) - (restantes(b) === 0) || RANK[a.prioridade] - RANK[b.prioridade] || ORDEM[a.id] - ORDEM[b.id]);
+        .sort((a, b) => (restantes(a) === 0) - (restantes(b) === 0) || a.custo - b.custo || ORDEM[a.id] - ORDEM[b.id]);
       if (!itens.length) return;
       visiveis += itens.length;
       raiz.appendChild(h('section', { class: 'comodo', 'aria-labelledby': 'c-' + c.id },

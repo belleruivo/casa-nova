@@ -273,3 +273,9 @@ dialog::backdrop { background: rgba(59, 30, 43, .6); }
 .contatos { margin-top: 10px; font-size: .98rem; color: var(--tinta-2); }
 .contatos a { font-weight: 700; color: var(--rosa); }
 .rodape .contatos { margin: 0 0 8px; }
+
+/* Ícones das miniaturas: desenham o traço ao aparecer e mexem de leve ao passar o mouse */
+@keyframes desenhar { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.thumb svg path { animation: desenhar .9s ease-out both; }
+.thumb svg { transition: transform .25s ease; }
+.presente:hover .thumb svg, .presente:focus-within .thumb svg { transform: rotate(-7deg) scale(1.12); }
