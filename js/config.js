@@ -35,8 +35,8 @@ window.CONFIG = {
   // Banco das reservas. Deixe entre colchetes para usar o modo demonstração.
   // A chave é a "publishable" (ou "anon"). Nunca coloque a "secret" ou "service_role" aqui.
   supabase: {
-    url: '[https://SEU-PROJETO.supabase.co]',
-    chave: '[sb_publishable_...]'
+    url: 'https://rzqtqxiemvhsowdrktfp.supabase.co',
+    chave: 'sb_publishable_T-0Lav8ASTAad_wuHiVqVg_XoUPeAhn'
   },
 
   // Fotos: coloque os arquivos na pasta fotos/ com estes nomes (ou troque os nomes aqui).

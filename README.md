@@ -49,7 +49,7 @@ Projetos grátis do Supabase pausam depois de cerca de 7 dias sem uso. Antes de 
 
 ## Mudar a lista
 
-Edite `js/presentes.js`. Cada presente tem `id`, `comodo`, `nome`, `prioridade` (`alta`, `media`, `baixa`), `qtd` (quantas pessoas podem dar o mesmo item) e `grande` (mostra o atalho do Pix). A lista não mostra preços.
+Edite `js/presentes.js`. Cada presente tem `id`, `comodo`, `nome`, `nivel` ( 1 a 4, 1 = indispensável, só ordena a lista), `qtd` (quantas pessoas podem dar o mesmo item) e `grande` (mostra o atalho do Pix). A lista não mostra preços.
 
 ## Ver a faixa de rascunho
 

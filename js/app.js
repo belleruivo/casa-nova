@@ -224,7 +224,7 @@
         .filter((p) => p.comodo === c.id)
         .filter((p) => !estado.livres || restantes(p) > 0)
         .filter((p) => !estado.busca || normalizar(p.nome + ' ' + p.inclui).includes(estado.busca))
-        .sort((a, b) => (restantes(a) === 0) - (restantes(b) === 0) || a.custo - b.custo || ORDEM[a.id] - ORDEM[b.id]);
+        .sort((a, b) => (restantes(a) === 0) - (restantes(b) === 0) || a.nivel - b.nivel || ORDEM[a.id] - ORDEM[b.id]);
       if (!itens.length) return;
       visiveis += itens.length;
       raiz.appendChild(h('section', { class: 'comodo', 'aria-labelledby': 'c-' + c.id },
@@ -263,9 +263,6 @@
       el.appendChild(document.createTextNode('Não consegui carregar as reservas agora, então alguns presentes podem já ter dono. '));
       const wa = linkWa('Oi! Quero reservar um presente do chá de casa nova.');
       el.appendChild(wa ? h('a', { href: wa, target: '_blank', rel: 'noopener' }, 'Reserve pelo WhatsApp.') : document.createTextNode('Tente de novo em instantes.'));
-      el.hidden = false;
-    } else if (Api.modo === 'demo') {
-      el.textContent = 'Modo de demonstração: as reservas ficam só neste aparelho e ainda não são salvas de verdade.';
       el.hidden = false;
     } else {
       el.hidden = true;

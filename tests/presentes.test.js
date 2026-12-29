@@ -16,9 +16,9 @@ for (const p of PRESENTES) {
   ids.add(p.id);
   assert.ok(comodos.has(p.comodo), 'cômodo ' + p.comodo);
   assert.ok(!('faixa' in p), 'sem preço ' + p.id);
-  assert.ok([1, 2, 3, 4].includes(p.custo));
+  assert.ok([1, 2, 3, 4].includes(p.nivel));
   assert.ok(janela.ICONES[p.icone], 'ícone ' + p.icone);
-  assert.equal(p.prioridade, undefined);
+  assert.equal(p.custo, undefined);
   assert.ok(Number.isInteger(p.qtd) && p.qtd >= 1 && (p.qtd <= 5 || p.ilimitado));
   assert.ok(p.nome && !/\u2014/.test(p.nome + p.inclui), 'sem travessão');
   semUnidades += p.qtd;
