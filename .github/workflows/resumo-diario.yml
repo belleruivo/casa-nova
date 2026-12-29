@@ -1,0 +1,21 @@
+name: Resumo diário das reservas
+
+on:
+  schedule:
+    - cron: '7 0 * * *'   # 21h07 no horário de Brasília
+  workflow_dispatch:       # permite rodar na mão, para testar
+
+jobs:
+  resumo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/resumo-diario.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_PARA: ${{ secrets.EMAIL_PARA }}
