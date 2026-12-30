@@ -71,7 +71,6 @@ window.COMODOS = [
     p('organizador-gavetas', 'quarto', 'Organizador de gavetas', 3, 'gavetas'),
 
     // Banheiro
-    p('tapete-banheiro', 'banheiro', 'Tapete de banheiro', 1, 'tapete'),
-    p('organizador-banheiro', 'banheiro', 'Cesto e organizador de banheiro', 2, 'cesto')
+    p('toalhas', 'banheiro', 'Jogo de toalhas de banho e rosto', 1, 'toalha', { ilimitado: true, inclui: 'Na cor branca' })
   ];
 })();
