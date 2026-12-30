@@ -299,3 +299,5 @@ dialog::backdrop { background: rgba(59, 30, 43, .6); }
 .thumb svg path { animation: desenhar .9s ease-out both; }
 .thumb svg { transition: transform .25s ease; }
 .presente:hover .thumb svg, .presente:focus-within .thumb svg { transform: rotate(-7deg) scale(1.12); }
+
+.selo-nu { display: inline-block; padding: 1px 9px; border-radius: 99px; background: #820ad1; color: #fff; font-size: .8em; font-weight: 700; letter-spacing: .01em; vertical-align: 1px; }
