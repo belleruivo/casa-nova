@@ -25,7 +25,7 @@ window.CONFIG = {
 
   pix: {
     // Use chave aleatória, e-mail ou telefone. Evite CPF, porque o site é público.
-    chave: 'isabelleruivosantos@gmail.com',
+    chave: '+5511975813773',
     // Nome de quem recebe, como aparece no banco. O app do convidado mostra esse nome antes de pagar.
     recebedor: 'Isabelle Ruivo dos Santos',
     // Só aparece dentro do código Pix. Sem acento, até 15 letras.
